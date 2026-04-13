@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VeggieGuide - Batam Center</title>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="description" content="Website rekomendasi restoran vegetarian terbaik di Batam Center">
+    <meta name="keywords" content="Vegetarian, vegan, restoran vege, makanan sehat">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css?family=Muli:300,700|Nunito:400,600,700');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: #555;
+            background-color: #fdfdfd;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Muli', sans-serif;
+            font-weight: 700;
+            color: #333;
+        }
+
+        p { line-height: 1.8; font-size: 15px; }
+
+        .admin-login-icon { font-size: 24px !important; color: #cccccc !important; padding: 10px 15px !important; transition: all 0.3s ease; }
+        .admin-login-icon:hover { color: #29ca8e !important; transform: scale(1.1); }
+
+        .modern-card {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            padding: 40px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid #f9f9f9;
+        }
+        .modern-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            height: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(41,202,142,0.15);
+            border-bottom: 4px solid #29ca8e;
+        }
+        .feature-card .icon-box i {
+            font-size: 40px;
+            color: #29ca8e;
+            margin-bottom: 20px;
+            background: #eef9f5;
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+        }
+
+        .custom-input {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            height: auto;
+            box-shadow: none;
+            transition: 0.3s;
+            color: #333 !important; 
+        }
+        .custom-input:focus {
+            border-color: #29ca8e;
+            box-shadow: 0 5px 15px rgba(41,202,142,0.2);
+            outline: none;
+        }
+        
+        .btn-rounded {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .section-title h2 { position: relative; padding-bottom: 15px; margin-bottom: 30px; }
+        .section-title h2::after {
+            content: ""; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 3px; background: #29ca8e; border-radius: 5px;
+        }
+
+        .content-section { padding: 80px 0; }
+        .bg-grey { background-color: #f4fcf9; }
+        
+        .feedback-suggestions-container {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .feedback-suggestions-title {
+            font-family: 'Muli', sans-serif;
+            font-weight: 700;
+            color: #0d47a1; 
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .suggestions-fix { color: #0d47a1 !important; }
+
+        .feedback-suggestions-underline {
+            width: 50px;
+            height: 3px;
+            background-color: #00e676; 
+            border-radius: 5px;
+            margin: 0 auto 30px; 
+        }
+
+        .feedback-suggestions-subtitle {
+            color: #666666 !important;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto; 
+        }
+    </style>
+</head>
+
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+    
+    <section class="preloader">
+        <div class="spinner">
+            <span class="spinner-rotate"></span>
+        </div>
+    </section>
+
+    <nav class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+                <a href="index.html" class="navbar-brand"><i class="fa fa-leaf text-success"></i> VeggieGuide</a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-left navbar-nav-first">
+                    <li class="active"><a href="index.html">Home</a></li>
+                    <li><a href="SPK.html">Recommendation</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="login.php" class="admin-login-icon" title="Login Admin">
+                            <i class="fa fa-user-circle"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="row">
+            <div class="owl-carousel owl-theme home-slider">
+                <div class="item item-first">
+                    <div class="caption">
+                        <div class="container">
+                            <div class="col-md-6 col-sm-12">
+                                <h1>What is a vegetarian?</h1>
+                                <h3>A vegetarian is a person who does not eat meat, poultry, fish... Key motivations include health, environmental concerns, or ethical reasons.</h3>
+                                <a href="#pengertian" class="section-btn btn btn-default btn-rounded fast-scroll">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item item-second">
+                    <div class="caption">
+                        <div class="container">
+                            <div class="col-md-6 col-sm-12">
+                                <h1>Varieties of vegetarians</h1>
+                                <h3>Strictly speaking, vegetarians are people who don't eat meat, poultry, or seafood. But there are many patterns.</h3>
+                                <a href="#jenis" class="section-btn btn btn-default btn-rounded fast-scroll">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item item-third">
+                    <div class="caption">
+                        <div class="container">
+                            <div class="col-md-6 col-sm-12">
+                                <h1>Benefits of Vegetarian</h1>
+                                <h3>The main benefits include improved heart health, weight loss, and improved digestive and skin health.</h3>
+                                <a href="#manfaat" class="section-btn btn btn-default btn-rounded fast-scroll">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="pengertian" class="content-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8 col-md-offset-2 text-center">
+                        <div class="section-title">
+                            <h2>What is a <span class="text-primary">Vegetarian?</span></h2>
+                        </div>
+                        <div class="modern-card">
+                            <p>In general, a vegetarian is someone who follows a diet consisting mainly of plant-based foods, such as vegetables, fruits, grains, legumes, nuts, and seeds. Individuals who choose this lifestyle typically avoid consuming animal flesh, including red meat, poultry, and seafood.</p>
+                            <p style="margin-bottom: 0;">However, vegetarian diets are highly diverse. Some people still consume animal-derived products like eggs and dairy, while others (vegans) avoid them entirely. This lifestyle is often chosen for various reasons, including health benefits, ethical concerns for animals, and environmental sustainability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="jenis" class="content-section bg-grey">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <div class="section-title">
+                            <h2><span class="text-primary">Varieties</span> of Vegetarians</h2>
+                            <p style="margin-bottom: 40px;">Vegetarianism isn't just one rule. Here are the most common patterns people follow.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="modern-card text-left" style="height: 90%;">
+                            <h3 style="color: #29ca8e;"><i class="fa fa-leaf"></i> 1. Vegan</h3>
+                            <p>Follows the most disciplined path. Avoids all animal-derived products including dairy, eggs, and honey. 100% plant-based.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="modern-card text-left" style="height: 90%;">
+                            <h3 style="color: #29ca8e;"><i class="fa fa-glass"></i> 2. Lacto</h3>
+                            <p>Does not eat meat, fish, or eggs, but includes dairy products in their diet, such as cow's milk, cheese, and yogurt.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="modern-card text-left" style="height: 90%;">
+                            <h3 style="color: #29ca8e;"><i class="fa fa-circle-o"></i> 3. Ovo</h3>
+                            <p>Avoids all animal products and dairy, but includes eggs. Often chosen by those who are lactose intolerant.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-md-offset-2 col-sm-6">
+                        <div class="modern-card text-left" style="height: 90%;">
+                            <h3 style="color: #29ca8e;"><i class="fa fa-cutlery"></i> 4. Lacto-Ovo</h3>
+                            <p>The most common type. Does not eat any animal flesh but consumes both dairy products and eggs safely.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="modern-card text-left" style="height: 90%;">
+                            <h3 style="color: #29ca8e;"><i class="fa fa-anchor"></i> 5. Pescatarian</h3>
+                            <p>Follows a plant-based diet but includes fish and seafood for protein and Omega-3 fatty acids. Avoids red meat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="manfaat" class="content-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 text-center">
+                        <div class="section-title">
+                            <h2>The <span class="text-primary">Benefits</span></h2>
+                            <p style="margin-bottom: 40px;">The main benefits of being a vegetarian include improved heart health, weight loss, and a lower risk of chronic diseases such as type 2 diabetes, hypertension, and certain cancers. A plant-based diet high in fiber and low in saturated fats helps improve digestion, maintain cholesterol levels, and is more eco-friendly due to a lower carbon footprint.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="display: flex; flex-wrap: wrap;">
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-heartbeat"></i></div>
+                            <h4>Heart Health</h4>
+                            <p>High in fiber and antioxidants, proven to lower blood pressure and bad cholesterol (LDL).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-balance-scale"></i></div>
+                            <h4>Weight Loss</h4>
+                            <p>Lower in calories and higher in fiber, keeping you full longer and making weight control easier.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-tint"></i></div>
+                            <h4>Lower Diabetes Risk</h4>
+                            <p>Complex carbs and fiber maintain blood sugar stability and improve insulin sensitivity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-refresh"></i></div>
+                            <h4>Smooth Digestion</h4>
+                            <p>High fiber content from fruits and whole grains improves digestion and prevents constipation.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-shield"></i></div>
+                            <h4>Lower Cancer Risk</h4>
+                            <p>High intake of plant-based protective substances reduces the risk of colon, breast, and stomach cancers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-smile-o"></i></div>
+                            <h4>Healthier Skin</h4>
+                            <p>Vitamins, minerals, and antioxidants improve blood circulation and enhance overall skin quality.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-globe"></i></div>
+                            <h4>Eco-Friendly</h4>
+                            <p>Reduces carbon footprint and water usage, as plant-based food requires fewer resources than meat.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-bolt"></i></div>
+                            <h4>Increased Energy</h4>
+                            <p>Easier digestion of plant-based foods leaves you feeling lighter, less sluggish, and naturally more energetic.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box"><i class="fa fa-clock-o"></i></div>
+                            <h4>Longevity</h4>
+                            <p>Studies consistently show that reducing meat consumption is linked to a longer lifespan and healthier aging.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="content-section bg-grey">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-10 col-md-offset-1 text-center">
+                        <div class="section-title">
+                            <h2>Why Choose <span class="text-primary">VeggieGuide?</span></h2>
+                            <p style="margin-bottom: 40px;">We solve the dilemma of finding the perfect vegetarian spot in Batam Center with smart data.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" style="display: flex; flex-wrap: wrap;">
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box" style="background: transparent;"><i class="fa fa-database" style="color:#29ca8e;"></i></div>
+                            <h4>Data-Driven</h4>
+                            <p>Our system uses real metrics like price, facilities, and verified ratings to give you honest results.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box" style="background: transparent;"><i class="fa fa-bolt" style="color:#f39c12;"></i></div>
+                            <h4>Time Efficiency</h4>
+                            <p>Get your top 3 restaurant matches instantly based on your preferences without endless scrolling.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box" style="background: transparent;"><i class="fa fa-map-marker" style="color:#ff4757;"></i></div>
+                            <h4>Accessible Locations</h4>
+                            <p>We help you easily discover the best vegetarian dining spots situated in convenient and accessible areas.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box" style="background: transparent;"><i class="fa fa-magic" style="color:#3498db;"></i></div>
+                            <h4>Smart Algorithm</h4>
+                            <p>Our advanced SAW recommendation algorithm personalizes results to match your exact mood and needs today.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box" style="background: transparent;"><i class="fa fa-star" style="color:#9b59b6;"></i></div>
+                            <h4>Community Trusted</h4>
+                            <p>Rely on genuine ratings and reviews from fellow vegetarian food lovers in the Batam community.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6" style="display: flex; margin-bottom: 30px;">
+                        <div class="feature-card" style="width: 100%; margin-bottom: 0;">
+                            <div class="icon-box" style="background: transparent;"><i class="fa fa-check-circle" style="color:#1abc9c;"></i></div>
+                            <h4>100% Free & Easy</h4>
+                            <p>No subscriptions, no hidden fees. A user-friendly platform accessible from any device, anytime.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 text-center" style="margin-top: 10px;">
+                        <a href="SPK.html" class="btn btn-rounded" style="background: #29ca8e; color: white; padding: 15px 40px; font-size: 16px; box-shadow: 0 5px 15px rgba(41,202,142,0.4);">
+                            <i class="fa fa-search"></i> Start Finding Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="content-section" style="background: #f4fcf9; padding: 60px 0;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 col-md-offset-3 col-sm-10 col-sm-offset-1">
+                        <div class="feedback-suggestions-container">
+                            <h1 class="feedback-suggestions-title">
+                                Feedback & <span class="suggestions-fix">Suggestions</span>
+                            </h1>
+                            <div class="feedback-suggestions-underline"></div>
+                            <p class="feedback-suggestions-subtitle" style="margin-bottom: 25px;">
+                                Have other vegetarian restaurant recommendations or feedback? Let us know!
+                            </p>
+                            
+                            <form id="contact-form" style="text-align: left;">
+                                <div class="row">
+                                    <div class="col-md-12" style="margin-bottom: 15px;">
+                                        <label style="font-size: 13px; font-weight: bold; color: #777;">Full Name</label>
+                                        <input type="text" class="form-control custom-input" placeholder="Enter your name" name="nama" required>
+                                    </div>
+                                    <div class="col-md-12" style="margin-bottom: 15px;">
+                                        <label style="font-size: 13px; font-weight: bold; color: #777;">Email Address (Optional)</label>
+                                        <input type="email" class="form-control custom-input" placeholder="Enter your email" name="email">
+                                    </div>
+                                    <div class="col-md-12" style="margin-bottom: 20px;">
+                                        <label style="font-size: 13px; font-weight: bold; color: #777;">Message / Suggestion</label>
+                                        <textarea class="form-control custom-input" rows="4" placeholder="Write your thoughts or recommendations here..." name="pesan" required></textarea>
+                                    </div>
+                                    <div class="col-md-12 text-center">
+                                        <button type="submit" class="btn btn-rounded" style="background: #29ca8e; color: white; width: 100%; padding: 12px; border: none; font-size: 15px; border-radius: 50px; box-shadow: 0 5px 15px rgba(41,202,142,0.3);">
+                                            <i class="fa fa-paper-plane"></i> Send Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" style="background: #1a1a1a; padding: 50px 0 20px 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 col-sm-6" style="margin-bottom: 30px;">
+                    <div class="footer-info">
+                        <h2 style="color: #fff; font-family: 'Muli', sans-serif; margin-top: 0;"><i class="fa fa-leaf text-success"></i> VeggieGuide</h2>
+                        <address style="color: #999; line-height: 1.8; margin-top: 15px;">
+                            <p>Batam Center, Batam City<br>Riau Islands, Indonesia</p>
+                        </address>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6" style="margin-bottom: 30px;">
+                    <div class="footer-info">
+                        <h3 style="color: #fff; font-size: 18px; margin-top: 0; margin-bottom: 20px;">Quick Links</h3>
+                        <ul style="list-style: none; padding: 0; line-height: 2;">
+                            <li><a href="index.html" style="color: #bbb; text-decoration: none; transition: 0.3s;"><i class="fa fa-angle-right text-success"></i> Home</a></li>
+                            <li><a href="SPK.html" style="color: #bbb; text-decoration: none; transition: 0.3s;"><i class="fa fa-angle-right text-success"></i> Recommendation System</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-12" style="margin-bottom: 30px;">
+                    <div class="footer-info newsletter-form">
+                        <h3 style="color: #fff; font-size: 18px; margin-top: 0; margin-bottom: 20px;">Newsletter</h3>
+                        <form action="#" method="get">
+                            <div class="form-group" style="display: flex;">
+                                <input type="email" class="form-control" placeholder="Email address" required style="border-radius: 5px 0 0 5px; border: none; height: 45px; background: #252525; color: #fff; box-shadow: none;">
+                                <button type="submit" class="btn" style="background: #29ca8e; color: white; border: none; border-radius: 0 5px 5px 0; height: 45px; padding: 0 20px;"><i class="fa fa-send"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <hr style="border-color: #333; margin-top: 10px; margin-bottom: 20px;">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p style="color: #777; font-size: 13px; margin: 0;">Copyright &copy; 2026 VeggieGuide Batam Center | DSS Restaurant Recommendation</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/smoothscroll.js"></script>
+    <script src="js/custom.js"></script>
+
+    <script>
+        // --- SCRIPT UNTUK MENGHILANGKAN LOADING ---
+        $(window).on('load', function() {
+            $('.preloader').fadeOut(500); 
+        });
+
+        $(document).ready(function(){
+            $('.fast-scroll').on('click', function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    var hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 70 
+                    }, 400, function(){
+                    });
+                }
+            });
+
+            $('#contact-form').on('submit', function(e) {
+                e.preventDefault();
+                let formData = $(this).serialize();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'simpan_saran.php',
+                    data: formData,
+                    success: function(response) {
+                        alert('Thank you! Your comment has been sent to the Admin.');
+                        $('#contact-form')[0].reset();
+                    },
+                    error: function() {
+                        alert('Oops! Failed to send comment. Please try again.');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

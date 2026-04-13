@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VeggieGuide - Smart Recommendation</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        html { scroll-behavior: auto !important; }
+        @import url('https://fonts.googleapis.com/css?family=Muli:300,700|Nunito:400,600,700');
+        body { font-family: 'Nunito', sans-serif; color: #555; background-color: #fdfdfd; }
+        
+        .admin-login-icon { font-size: 24px !important; color: #cccccc !important; padding: 10px 15px !important; transition: all 0.3s ease; }
+        .admin-login-icon:hover { color: #29ca8e !important; transform: scale(1.1); }
+        
+        .spk-form-box { background: #ffffff; padding: 30px 35px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.06); margin-bottom: 40px; }
+        .criteria-box { margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px dashed #eee; }
+        .criteria-box:last-child { border-bottom: none; }
+        .criteria-title { font-size: 15px; font-weight: 700; color: #333; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        
+        .val-badge { background: #29ca8e; color: #fff; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+        
+        .custom-slider { -webkit-appearance: none; width: 100%; height: 6px; border-radius: 5px; background: #e0e0e0; outline: none; margin: 8px 0 12px 0; }
+        .custom-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #29ca8e; cursor: pointer; box-shadow: 0 3px 6px rgba(41, 202, 142, 0.4); transition: transform 0.2s; }
+        
+        .slider-labels { display: flex; justify-content: space-between; font-size: 10px; color: #aaa; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .slider-labels > span { flex: 1; }
+        .slider-labels > span:nth-child(1) { text-align: left; }
+        .slider-labels > span:nth-child(2) { text-align: center; }
+        .slider-labels > span:nth-child(3) { text-align: right; }
+
+        .result-badge { position: absolute; top: 15px; right: 15px; background: #ff4757; color: white; padding: 8px 15px; border-radius: 50px; font-weight: bold; z-index: 10; font-size: 12px;}
+        .rank-1 { background: #ffd700; color: #000; box-shadow: 0 4px 10px rgba(255, 215, 0, 0.4); }
+        .rank-2 { background: #c0c0c0; color: #000; }
+        .rank-3 { background: #cd7f32; color: #fff; }
+        .rank-other { background: #34495e; color: #fff; }
+        
+        .btn-rounded { border-radius: 50px; padding: 12px 30px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; border: none; }
+        
+        .feedback-suggestions-container { background-color: #ffffff; text-align: center; padding: 40px 30px; margin-bottom: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .feedback-suggestions-title { font-family: 'Muli', sans-serif; font-weight: 700; color: #0d47a1; font-size: 30px; margin-bottom: 15px; }
+        .suggestions-fix { color: #0d47a1 !important; }
+        .feedback-suggestions-underline { width: 50px; height: 3px; background-color: #00e676; border-radius: 5px; margin: 0 auto 30px; }
+        .feedback-suggestions-subtitle { color: #333 !important; font-size: 15px; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; }
+        
+        .custom-input { border-radius: 8px; border: 1px solid #ddd; padding: 12px 20px; height: auto; box-shadow: none; transition: 0.3s; color: #333 !important; }
+        .feedback-suggestions-container label { color: #444; font-weight: 700; margin-bottom: 8px; display: block; }
+        
+        .btn-green { background: #29ca8e; color: #fff; border: none; transition: 0.3s; }
+        .btn-green:hover { background: #21a574; color: #fff; }
+    </style>
+</head>
+<body id="top" data-spy="scroll" data-target=".navbar-collapse" data-offset="50">
+
+    <section class="preloader">
+        <div class="spinner">
+            <span class="spinner-rotate"></span>
+        </div>
+    </section>
+
+    <nav class="navbar custom-navbar navbar-fixed-top" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                    <span class="icon icon-bar"></span>
+                </button>
+                <a href="index.html" class="navbar-brand"><i class="fa fa-leaf text-success"></i> VeggieGuide</a>
+            </div>
+
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav navbar-left navbar-nav-first">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="active"><a href="SPK.html">Recommendation</a></li>
+                </ul>
+
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="login.php" class="admin-login-icon" title="Login Admin">
+                            <i class="fa fa-user-circle"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 110px; padding-bottom: 40px;">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-10 col-md-offset-1">
+                    <div class="section-title" style="margin-bottom: 30px;">
+                        <h2 style="font-family: 'Muli', sans-serif; font-weight: 700; color: #333;">Tell us your <span class="text-primary">Veggie Vibe</span></h2>
+                        <p>Be honest, we won't judge your wallet or your hunger levels!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3 col-sm-10 col-sm-offset-1">
+                    <div class="spk-form-box">
+                        <form id="saw-form">
+                            <div class="criteria-box">
+                                <div class="criteria-title">
+                                    <span><i class="fa fa-money text-success"></i> Wallet Situation</span>
+                                    <span class="val-badge" id="val_c1">Flexible (2)</span>
+                                </div>
+                                <input type="range" id="w_c1" class="custom-slider" min="1" max="3" value="2" oninput="updateLabel('val_c1', this.value, ['Feeling Rich', 'Flexible', 'Broke Student Mode'])">
+                                <div class="slider-labels">
+                                    <span>Up to 50k</span>
+                                    <span>25k-50k</span>
+                                    <span>15k-25k</span>
+                                </div>
+                            </div>
+                            
+                            <div class="criteria-box">
+                                <div class="criteria-title">
+                                    <span><i class="fa fa-star text-warning"></i> Taste Bud Standards</span>
+                                    <span class="val-badge" id="val_c2">Decent (2)</span>
+                                </div>
+                                <input type="range" id="w_c2" class="custom-slider" min="1" max="3" value="2" oninput="updateLabel('val_c2', this.value, ['Survival Mode', 'Decent', 'Foodie Heaven'])">
+                                <div class="slider-labels"><span>Survival Mode</span><span>Good Enough</span><span>Foodie Heaven</span></div>
+                            </div>
+                            
+                            <div class="criteria-box">
+                                <div class="criteria-title">
+                                    <span><i class="fa fa-heart text-danger"></i> Attitude Level</span>
+                                    <span class="val-badge" id="val_c3">Friendly (2)</span>
+                                </div>
+                                <input type="range" id="w_c3" class="custom-slider" min="1" max="3" value="2" oninput="updateLabel('val_c3', this.value, ['Self Service', 'Friendly Enough', 'Royal Treatment'])">
+                                <div class="slider-labels"><span>Don't Care</span><span>Normal Human</span><span>Treat me Like King</span></div>
+                            </div>
+                            
+                            <div class="criteria-box">
+                                <div class="criteria-title">
+                                    <span><i class="fa fa-map-marker text-primary"></i> Effort to Travel</span>
+                                    <span class="val-badge" id="val_c4">Medium (2)</span>
+                                </div>
+                                <input type="range" id="w_c4" class="custom-slider" min="1" max="3" value="2" oninput="updateLabel('val_c4', this.value, ['Hidden Gem Only', 'A Little Walk', 'Right Next Door'])">
+                                <div class="slider-labels"><span>Far Far Away</span><span>Chill Walk</span><span>Basically Here</span></div>
+                            </div>
+                            
+                            <div class="criteria-box" style="margin-bottom: 25px;">
+                                <div class="criteria-title">
+                                    <span><i class="fa fa-cutlery text-info"></i> Indecisiveness</span>
+                                    <span class="val-badge" id="val_c5">Standard (2)</span>
+                                </div>
+                                <input type="range" id="w_c5" class="custom-slider" min="1" max="3" value="2" oninput="updateLabel('val_c5', this.value, ['One Dish Only', 'Normal Variety', 'Infinite Options'])">
+                                <div class="slider-labels"><span>One Trick Pony</span><span>Some Choice</span><span>The Whole Garden</span></div>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn-rounded" style="width: 100%; font-size: 15px; padding: 12px; background: #29ca8e; color: #fff; border: none;">
+                                    <i class="fa fa-magic"></i> Abracadabra, Find Food!
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row" id="result-section" style="display: none; margin-top: 30px;">
+                <div class="col-md-12 text-center">
+                    <hr style="margin-bottom: 40px; margin-top: 20px;">
+                    <h2 style="font-family: 'Muli', sans-serif; font-weight: 700; color: #333;">Behold! <span class="text-primary">Your Match</span></h2>
+                </div>
+                <div id="ranking-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <section id="contact" class="content-section" style="background: #f4fcf9; padding: 60px 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="feedback-suggestions-container">
+                        <h1 class="feedback-suggestions-title">Got a <span class="suggestions-fix">Hot Take?</span></h1>
+                        <div class="feedback-suggestions-underline"></div>
+                        <p class="feedback-suggestions-subtitle">
+                            Spill the beans! Suggest a resto or tell us we're awesome (or not).
+                        </p>
+                        <form id="contact-form" style="text-align: left;">
+                            <div class="form-group">
+                                <label>What should we call you?</label>
+                                <input type="text" class="form-control custom-input" name="nama" placeholder="e.g. Iron Man" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Spit it out (Your Message)</label>
+                                <textarea class="form-control custom-input" rows="4" name="pesan" placeholder="Type your secrets here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-rounded btn-block" style="background: #29ca8e; color: white; margin-top: 10px; box-shadow: 0 4px 12px rgba(41,202,142,0.3);">
+                                <i class="fa fa-paper-plane"></i> Blast it to Admin!
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="reviewModal" class="modal fade" role="dialog">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content" style="border-radius:15px; overflow: hidden;">
+                <div class="modal-header" style="background:#29ca8e; color:#fff; border-bottom:none;">
+                    <button type="button" class="close" data-dismiss="modal" style="color:#fff; opacity: 1;">&times;</button>
+                    <h4 class="modal-title" style="margin:0; font-size: 16px; font-weight: bold;"><i class="fa fa-star"></i> Rate Restaurant</h4>
+                </div>
+                <div class="modal-body text-center" style="padding: 25px;">
+                    <h5 id="namaRestoReview" style="font-weight: 700; color: #333; margin-bottom: 20px;"></h5>
+                    <form id="form-rating">
+                        <input type="hidden" id="idRestoReview" name="id_resto">
+                        <div class="form-group">
+                            <select name="rating_baru" class="form-control" style="border-radius: 8px; text-align: center;">
+                                <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (Good)</option>
+                                <option value="3">⭐⭐⭐ (Average)</option>
+                                <option value="2">⭐⭐ (Poor)</option>
+                                <option value="1">⭐ (Terrible)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-green" style="border-radius: 50px; width: 100%; padding: 10px; font-weight: bold;">Submit Rating</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="footer" style="background: #1a1a1a; padding: 50px 0 20px 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 col-sm-6" style="margin-bottom: 30px;">
+                    <div class="footer-info">
+                        <h2 style="color: #fff; font-family: 'Muli', sans-serif; margin-top: 0;"><i class="fa fa-leaf text-success"></i> VeggieGuide</h2>
+                        <address style="color: #999; line-height: 1.8; margin-top: 15px;">
+                            <p>Batam Center, Batam City<br>Riau Islands, Indonesia</p>
+                        </address>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6" style="margin-bottom: 30px;">
+                    <div class="footer-info">
+                        <h3 style="color: #fff; font-size: 18px; margin-top: 0; margin-bottom: 20px;">Quick Links</h3>
+                        <ul style="list-style: none; padding: 0; line-height: 2;">
+                            <li><a href="index.html" style="color: #bbb; text-decoration: none; transition: 0.3s;"><i class="fa fa-angle-right text-success"></i> Home</a></li>
+                            <li><a href="SPK.html" style="color: #bbb; text-decoration: none; transition: 0.3s;"><i class="fa fa-angle-right text-success"></i> Recommendation System</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12" style="margin-bottom: 30px;">
+                    <div class="footer-info newsletter-form">
+                        <h3 style="color: #fff; font-size: 18px; margin-top: 0; margin-bottom: 20px;">Newsletter</h3>
+                        <form action="#" method="get">
+                            <div class="form-group" style="display: flex;">
+                                <input type="email" class="form-control" placeholder="Email address" required style="border-radius: 5px 0 0 5px; border: none; height: 45px; background: #252525; color: #fff; box-shadow: none;">
+                                <button type="submit" class="btn" style="background: #29ca8e; color: white; border: none; border-radius: 0 5px 5px 0; height: 45px; padding: 0 20px;"><i class="fa fa-send"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <hr style="border-color: #333; margin-top: 10px; margin-bottom: 20px;">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p style="color: #777; font-size: 13px; margin: 0;">Copyright &copy; 2026 VeggieGuide Batam Center | DSS Restaurant Recommendation</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script>
+        // --- SCRIPT UNTUK MENGHILANGKAN LOADING ---
+        $(window).on('load', function() {
+            $('.preloader').fadeOut(500); 
+        });
+
+        function updateLabel(elementId, value, labels) {
+            document.getElementById(elementId).innerText = `${labels[value - 1]} (${value})`;
+        }
+        
+        let restaurants = [];
+        
+        $(document).ready(function() {
+            $.getJSON('get_restaurants.php', function(data) { 
+                restaurants = data; 
+            });
+
+            $('#contact-form').on('submit', function(e) {
+                e.preventDefault();
+                $.ajax({ 
+                    type: 'POST', 
+                    url: 'simpan_saran.php', 
+                    data: $(this).serialize(), 
+                    success: function() { 
+                        alert('Boom! Sent. Thanks for being cool.'); 
+                        $('#contact-form')[0].reset(); 
+                    }
+                });
+            });
+
+            $('#form-rating').on('submit', function(e) {
+                e.preventDefault();
+                const $form = $(this);
+                $.ajax({
+                    type: 'POST',
+                    url: 'simpan_rating.php', 
+                    data: $form.serialize(),
+                    success: function(response) {
+                        if(response.trim() === "success") {
+                            alert('Stars received! Thanks for helping the community.');
+                            $('#reviewModal').modal('hide');
+                            location.reload(); 
+                        } else {
+                            alert('Oops! Something went wrong on our end.');
+                        }
+                    },
+                    error: function() {
+                        alert('Connection failed. Is the server running?');
+                    }
+                });
+            });
+        });
+
+        function bukaModalReview(id, nama) {
+            $('#idRestoReview').val(id);
+            $('#namaRestoReview').text(nama);
+            $('#reviewModal').modal('show');
+        }
+
+        document.getElementById('saw-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (restaurants.length === 0) return;
+            let wUser = [parseFloat($('#w_c1').val()), parseFloat($('#w_c2').val()), parseFloat($('#w_c3').val()), parseFloat($('#w_c4').val()), parseFloat($('#w_c5').val())];
+            const wStatic = [4, 5, 4, 3, 3];
+            let maxC = [Math.max(...restaurants.map(r => r.c1)), Math.max(...restaurants.map(r => r.c2)), Math.max(...restaurants.map(r => r.c3)), Math.max(...restaurants.map(r => r.c4)), Math.max(...restaurants.map(r => r.c5))];
+            
+            let ranking = restaurants.map(r => {
+                let n = [r.c1/maxC[0], r.c2/maxC[1], r.c3/maxC[2], r.c4/maxC[3], r.c5/maxC[4]];
+                let score = n.reduce((acc, val, i) => acc + (wUser[i] * wStatic[i] * val), 0);
+                return { ...r, finalScore: score };
+            }).sort((a, b) => b.finalScore - a.finalScore);
+            
+            let container = document.getElementById('ranking-container');
+            container.innerHTML = ''; 
+            
+            ranking.forEach((resto, index) => {
+                let rankClass = index === 0 ? "rank-1" : (index === 1 ? "rank-2" : (index === 2 ? "rank-3" : "rank-other"));
+                container.innerHTML += `
+                <div class="col-md-4 col-sm-6">
+                    <div class="resto-card" style="position: relative; margin-bottom: 30px; border-radius:15px; overflow:hidden; box-shadow:0 5px 20px rgba(0,0,0,0.05); background:#fff;">
+                        <span class="result-badge ${rankClass}">Rank #${index + 1}</span>
+                        <img src="${resto.img}" style="height:180px; width:100%; object-fit:cover;">
+                        <div style="padding: 15px 20px;">
+                            <h4 style="font-weight:700; color:#333; margin-top:5px; margin-bottom: 5px; font-size: 16px;">${resto.name}</h4>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <span style="color: #f39c12; font-weight: bold; font-size: 13px;"><i class="fa fa-star"></i> ${resto.rating || '0.0'}</span>
+                                    <span style="color: #888; font-size: 11px; margin-left: 5px;">(${resto.ulasan_count || 0} reviews)</span>
+                                </div>
+                                <button class="btn btn-default btn-xs" style="border-radius: 50px; color: #29ca8e; border-color: #29ca8e; background: transparent;" onclick="bukaModalReview(${resto.id}, '${resto.name.replace(/'/g, "\\'")}')">Rate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            $('#result-section').show();
+            $('html, body').animate({ scrollTop: $('#result-section').offset().top - 80 }, 600);
+        });
+    </script>
+</body>
+</html>

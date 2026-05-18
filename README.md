@@ -49,4 +49,4 @@ Ikuti langkah-langkah berikut untuk menjalankan proyek VeggieGuide di komputer A
 1. **Persiapan Aplikasi:** Pastikan Anda telah menginstal [XAMPP](https://www.apachefriends.org/index.html) (Apache & MySQL).
 2. **Clone Repositori:**
    ```bash
-   git clone [https://github.com/maitriyanamettallia/veggieguide.git](https://github.com/maitriyanamettallia/veggieguide.git)
+   git clone [https://github.com/maitriyanamettallia/veggieguide.git]
